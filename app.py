@@ -9,7 +9,6 @@ device = "cpu"  # "cuda" or "cpu"
 tokenizer = AutoTokenizer.from_pretrained(checkpoint)
 model = AutoModelForCausalLM.from_pretrained(checkpoint).to(device)
 
-
 def predict(message, history):
     messages = history + [{"role": "user", "content": message}]
     input_text = tokenizer.apply_chat_template(messages, tokenize=False)
